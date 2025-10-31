@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - Movie Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/seat-selection.css}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">🎬 MovieBooking</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" th:href="@{/}">Home</a>
+                <a class="nav-link" th:href="@{/movies}">Movies</a>
+                <a class="nav-link active" th:href="@{/book-now}">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🎬 Movie Details</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 th:text="${movieName}">Movie Name</h5>
+                        <p class="mb-1"><strong>📅 Date:</strong> <span th:text="${date}"></span></p>
+                        <p class="mb-1"><strong>⏰ Time:</strong> <span th:text="${time}"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>💰 Price per seat:</strong> ₹150</p>
+                        <p class="mb-1"><strong>💺 Total seats:</strong> 40</p>
+                        <p class="mb-0"><strong>🎯 Screen:</strong> Screen 1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen -->
+        <div class="screen">
+            <h3>🎬 S C R E E N 🎬</h3>
+            <p class="mb-0">All eyes this way please</p>
+        </div>
+
+        <!-- Seat Map -->
+        <div class="seat-map">
+            <div th:each="row : ${rows}" class="seat-row">
+                <div class="row-label" th:text="${row}"></div>
+                <div th:each="number : ${#numbers.sequence(1, 8)}" 
+                     th:with="seatNumber=${row + number}"
+                     th:class="${#lists.contains(bookedSeats, seatNumber)} ? 
+                              'seat occupied' : 'seat available'"
+                     th:id="${seatNumber}"
+                     th:text="${number}"
+                     th:onclick="${#lists.contains(bookedSeats, seatNumber)} ? '' : 'toggleSeat(this)'">
+                </div>
+            </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <span class="legend-badge bg-success">
+                💺 Available
+            </span>
+            <span class="legend-badge bg-danger">
+                💺 Booked
+            </span>
+            <span class="legend-badge bg-primary">
+                💺 Selected
+            </span>
+        </div>
+
+        <!-- Booking Form -->
+        <form th:action="@{/confirm-booking}" method="post" id="bookingForm">
+            <input type="hidden" name="selectedSeats" id="selectedSeatsInput">
+            
+            <!-- Booking Summary -->
+            <div class="booking-summary">
+                <h4 class="text-white">📊 Booking Summary</h4>
+                <div class="row text-white">
+                    <div class="col-md-6">
+                        <p><strong>Selected Seats:</strong> <span id="selectedSeatsDisplay">None</span></p>
+                        <p><strong>Total Seats:</strong> <span id="totalSeats">0</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Price per seat:</strong> ₹150</p>
+                        <p><strong>Total Amount:</strong> ₹<span id="totalAmount">0.00</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success btn-lg px-5" id="bookButton" disabled>
+                    ✅ Confirm Booking
+                </button>
+                <a th:href="@{/book-now}" class="btn btn-outline-secondary btn-lg ms-2">
+                    ↩️ Back to Booking
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2024 MovieBooking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+		let selectedSeats = [];
+		const price = 150;
+
+		function toggleSeat(seat) {
+		    const index = selectedSeats.indexOf(seat.id);
+		    
+		    if (index === -1) {
+		        selectedSeats.push(seat.id);
+		        seat.classList.replace('available', 'selected');
+		    } else {
+		        selectedSeats.splice(index, 1);
+		        seat.classList.replace('selected', 'available');
+		    }
+		    updateSummary();
+		}
+
+		function updateSummary() {
+		    const hasSeats = selectedSeats.length > 0;
+		    
+		    document.getElementById('selectedSeatsDisplay').textContent = hasSeats ? selectedSeats.join(', ') : 'None';
+		    document.getElementById('totalSeats').textContent = selectedSeats.length;
+		    document.getElementById('totalAmount').textContent = (selectedSeats.length * price).toFixed(2);
+		    document.getElementById('bookButton').disabled = !hasSeats;
+		    document.getElementById('selectedSeatsInput').value = hasSeats ? selectedSeats.join(',') : '';
+		}
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

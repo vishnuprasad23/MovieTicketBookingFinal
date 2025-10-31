@@ -1,0 +1,53 @@
+/* src/main/resources/static/css/common.css */
+
+/* Common navbar styles */
+.navbar-brand {
+    font-weight: bold;
+}
+
+/* Common card styles */
+.movie-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.movie-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* Common hero section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+    margin-bottom: 40px;
+}
+
+/* Common badges */
+.genre-badge {
+    font-size: 0.75rem;
+}
+
+.rating-stars {
+    color: #ffc107;
+}
+
+/* Common footer */
+.footer {
+    background-color: #343a40;
+    color: white;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* Utility classes */
+.clickable {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clickable:hover {
+    transform: scale(1.05);
+}

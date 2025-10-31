@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; }
+        .booking-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .detail-row { display: flex; justify-content: space-between; margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+        .footer { text-align: center; margin-top: 20px; padding: 20px; color: #666; font-size: 12px; }
+        .success-badge { background: #28a745; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 MovieBooking</h1>
+            <h2>Booking Confirmed!</h2>
+        </div>
+        
+        <div class="content">
+            <p>Dear <strong th:text="${customerName}">Customer</strong>,</p>
+            <p>Your movie ticket booking has been confirmed successfully. Here are your booking details:</p>
+            
+            <div class="booking-details">
+                <span class="success-badge">Confirmed</span>
+                
+                <div class="detail-row">
+                    <span><strong>Movie:</strong></span>
+                    <span th:text="${movieName}">Movie Name</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span><strong>Date & Time:</strong></span>
+                    <span th:text="${showDate + ' at ' + showTime}">Date & Time</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span><strong>Seats:</strong></span>
+                    <span th:text="${seats}">Seats</span>
+                </div>
+                
+                <div class="detail-row">
+                    <span><strong>Number of Seats:</strong></span>
+                    <span th:text="${seatCount}">Seat Count</span>
+                </div>
+                
+                <div class="detail-row" style="background: #e7f3ff; font-weight: bold;">
+                    <span><strong>Total Amount:</strong></span>
+                    <span>₹<span th:text="${totalPrice}">0</span></span>
+                </div>
+            </div>
+            
+            <h3>🎟️ Theater Information</h3>
+            <ul>
+                <li><strong>Venue:</strong> MovieBooking Multiplex</li>
+                <li><strong>Address:</strong> 123 Cinema Street, Movie City</li>
+                <li><strong>Arrival Time:</strong> Please arrive at least 30 minutes before showtime</li>
+                <li><strong>ID Required:</strong> Please carry a valid ID proof</li>
+            </ul>
+            
+            <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin: 20px 0;">
+                <h4>📋 Important Instructions:</h4>
+                <ul>
+                    <li>Show this email or booking ID at the ticket counter</li>
+                    <li>Seats will be held until 10 minutes before showtime</li>
+                    <li>No refunds for cancellations within 2 hours of showtime</li>
+                    <li>Mask wearing is optional but recommended</li>
+                </ul>
+            </div>
+            
+            <p>Thank you for choosing MovieBooking! We hope you enjoy your movie experience. 🍿</p>
+            
+            <p>Best regards,<br>The MovieBooking Team</p>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2024 MovieBooking. All rights reserved.</p>
+            <p>This is an automated email. Please do not reply to this message.</p>
+        </div>
+    </div>
+</body>
+</html>

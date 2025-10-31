@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px ;
+            text-align: center;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">🎬 MovieBooking</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" th:href="@{/}">Home</a>
+                <a class="nav-link" th:href="@{/movies}">Movies</a>
+				<a class="nav-link " th:href="@{/book-now}">Book Now</a>
+				            <!--    <a class="nav-link" th:href="@{/bookings}">My Bookings</a>-->
+               
+               
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-4">Welcome to MovieBooking</h1>
+            <p class="lead mb-4">Book your favorite movies with the best seating experience</p>
+            <a th:href="@{/book-now}" class="btn btn-light btn-lg me-2">🎫 Book Tickets</a>
+            <a th:href="@{/movies}" class="btn btn-outline-light btn-lg">🎬 Browse Movies</a>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container ">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold">Why Choose MovieBooking?</h2>
+                <p class="text-muted">Experience the best movie booking platform</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <h5>Comfortable Seating</h5>
+                        <p class="text-muted">Premium recliner seats with ample legroom for the ultimate comfort.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <h5>Dolby Sound</h5>
+                        <p class="text-muted">Immersive audio experience with state-of-the-art sound systems.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center p-4">
+                        <h5>Easy Cancellation</h5>
+                        <p class="text-muted">Cancel your bookings anytime before the show starts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Now Showing Section -->
+    <div class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold">Now Showing</h2>
+                    <p class="text-muted">Book your tickets for these amazing movies</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x400/007bff/ffffff?text=MERSAL" class="card-img-top" alt="MERSAL">
+                        <div class="card-body">
+                            <h5 class="card-title">MERSAL</h5>
+                            <p class="card-text">Action-packed thriller with amazing performances.</p>
+                            <a th:href="@{/book-now}" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x400/28a745/ffffff?text=NAISEKER" class="card-img-top" alt="NAISEKER">
+                        <div class="card-body">
+                            <h5 class="card-title">NAISEKER</h5>
+                            <p class="card-text">Heartwarming comedy-drama that will make you laugh and cry.</p>
+                            <a th:href="@{/book-now}" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300x400/dc3545/ffffff?text=LEGENT" class="card-img-top" alt="LEGENT">
+                        <div class="card-body">
+                            <h5 class="card-title">LEGENT</h5>
+                            <p class="card-text">Epic adventure fantasy with stunning visual effects.</p>
+                            <a th:href="@{/book-now}" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>🎬 MovieBooking</h5>
+                    <p>Your favorite movie booking platform</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>&copy; 2024 MovieBooking. All rights reserved.</p>
+                   
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

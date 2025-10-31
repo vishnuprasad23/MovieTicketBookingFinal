@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - Movie Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        .booking-card {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">🎬 MovieBooking</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" th:href="@{/}">Home</a>
+                <a class="nav-link" th:href="@{/movies}">Movies</a>
+                <a class="nav-link active" th:href="@{/book-now}">Book Now</a>
+                <a class="nav-link" th:href="@{/bookings}">My Bookings</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">🎟 Book Your Tickets</h1>
+            <p class="lead">Experience the magic of cinema with comfortable seating</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card booking-card">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0">📝 Book Tickets</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/booking-details}" method="post">
+                            <!-- Movie Selection -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">🎬 Select Movie</label>
+                                <select name="movie" class="form-select form-select-lg" required>
+                                    <option value="">Choose a movie...</option>
+                                    <option value="MERSAL">🔥 MERSAL - Action/Thriller (169 mins)</option>
+                                    <option value="NAISEKER">😂 NAISEKER - Comedy/Drama (155 mins)</option>
+                                    <option value="LEGENT">⚔️ LEGENT - Adventure/Fantasy (179 mins)</option>
+                                </select>
+                            </div>
+
+                            <!-- Showtime Selection -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">⏰ Select Showtime</label>
+                                <select name="showtime" class="form-select form-select-lg" required>
+                                    <option value="">Choose showtime...</option>
+                                    <option value="10:00 AM">🕙 10:00 AM - Morning Show</option>
+                                    <option value="1:00 PM">🕐 1:00 PM - Matinee</option>
+                                    <option value="4:00 PM">🕓 4:00 PM - Evening</option>
+                                    <option value="7:00 PM">🕖 7:00 PM - Prime Time</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">📅 Select Show Date</label>
+								<input type="date" name="showDate" class="form-control form-control-lg" 
+								         th:attr="min=${#dates.format(#dates.createNow(), 'yyyy-MM-dd')}" 
+								         required>                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">👤 Your Name</label>
+                                    <input type="text" name="name" class="form-control" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">📧 Email Address</label>
+                                    <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">📞 Phone Number</label>
+                                <input type="tel" name="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <h6>💰 Pricing Information</h6>
+                                <p class="mb-0">• All tickets: <strong>₹150 per seat</strong></p>
+                                <p class="mb-0">• Comfortable recliner seats</p>
+                                <p class="mb-0">• Dolby sound experience</p>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg py-3">
+                                    🎯 Proceed to Seat Selection
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="row mt-4 text-center">
+                    <div class="col-md-4">
+                        <div class="card border-0">
+                            <div class="card-body">
+                                <h5>💺 Comfortable Seating</h5>
+                                <p class="text-muted">Premium recliner seats</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0">
+                            <div class="card-body">
+                                <h5>🎵 Dolby Sound</h5>
+                                <p class="text-muted">Immersive audio experience</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0">
+                            <div class="card-body">
+                                <h5>🔄 Easy Cancellation</h5>
+                                <p class="text-muted">Cancel anytime before show</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2024 MovieBooking. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* src/main/resources/static/css/seat-selection.css */
+
+/* Screen styling */
+.screen {
+    background: linear-gradient(180deg, #333 0%, #555 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin: 30px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Seat base styling */
+.seat {
+    width: 45px;
+    height: 45px;
+    margin: 5px;
+    text-align: center;
+    line-height: 45px;
+    display: inline-block;
+    cursor: pointer;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+/* Seat states */
+.seat.available {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.seat.occupied {
+    background-color: #dc3545;
+    color: white;
+    border-color: #dc3545;
+    cursor: not-allowed;
+}
+
+.seat.selected {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+    transform: scale(1.1);
+}
+
+.seat-row {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.seat-map {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #f8f9fa;
+}
+
+.row-label {
+    width: 30px;
+    text-align: center;
+    line-height: 45px;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Booking summary */
+.booking-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Legend */
+.legend {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.legend-badge {
+    padding: 0.5rem 1rem;
+    margin: 0 0.5rem;
+}
